@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Каталог фильмов</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <h1>Каталог фильмов</h1>
+        <div id="stats"></div>
+        <div class="controls">
+            <div id="filters">
+                <button data-filter="all" aria-pressed="true">Все фильмы</button>
+                <button data-filter="watched" aria-pressed="false">Просмотренные</button>
+                <button data-filter="unwatched" aria-pressed="false">Не просмотренные</button>
+            </div>
+            <label>Сортировка
+                <select id="sort">
+                    <option value="title">По названию (А–Я)</option>
+                    <option value="year">По году (сначала новые)</option>
+                    <option value="rating">По рейтингу (сначала лучшие)</option>
+                </select>
+            </label>
+        </div>
+        <div id="catalog"></div>
+    </main>
+
+    <template id="stats-template">
+        <p>Всего фильмов: <b>{{total}}</b> · Просмотрено: <b>{{watchedCount}}</b> · Средний рейтинг: <b>{{average}}</b></p>
+    </template>
+
+    <template id="movie-template">
+        {{#movies}}
+        <article class="card">
+            <img src="{{poster}}" alt="Постер фильма «{{title}}»">
+            <div class="info">
+                <div class="details">{{year}} · {{genre}} <span class="rating">★ {{rating}}</span></div>
+                <h2>{{title}}</h2>
+                <p>{{description}}</p>
+                <strong>Актёры</strong>
+                <ul>{{#actors}}<li>{{.}}</li>{{/actors}}</ul>
+                {{#watched}}<span class="status watched">Просмотрен</span>{{/watched}}
+                {{^watched}}<span class="status">Не просмотрен</span>{{/watched}}
+            </div>
+        </article>
+        {{/movies}}
+    </template>
+    <script src="mustache.min.js"></script>
+    <script src="movies.js"></script>
+</body>
+</html>
